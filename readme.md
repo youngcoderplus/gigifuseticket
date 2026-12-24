@@ -2,7 +2,7 @@
 
 GGFuse is a simple event website and ticket-management system developed for organizing and managing events such as color festivals, parties, and other social gatherings.
 
-I created it in march 2026
+I created it in March 2026
 
 The project was created to provide a simple way for event organizers to promote events, manage ticket registrations, approve customers, and provide approved attendees with QR-code tickets.
 
