@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+<header>
+    <h1 class="logo">GGFuse</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html" class="register-link">Register</a>
+        <a href="login.html" class="login-link">Login</a>
+    </nav>
+</header>
+
+<h2>Create Account</h2>
+
+<input id="name" placeholder="Full Name">
+
+<br><br>
+
+<input id="username" placeholder="Username">
+
+<br><br>
+
+<input id="password"
+       type="password"
+       placeholder="Password">
+
+<br><br>
+
+<select id="ticket_type">
+    <option value="Regular">Regular</option>
+    <option value="VIP">VIP</option>
+</select>
+
+<br><br>
+
+<button onclick="register()">
+Create Account
+</button>
+
+<script>
+
+async function register(){
+
+    const name =
+        document.getElementById('name').value;
+
+    const username =
+        document.getElementById('username').value;
+
+    const password =
+        document.getElementById('password').value;
+
+    const ticket_type =
+        document.getElementById('ticket_type').value;
+
+    const res =
+        await fetch('/api/auth/register', {
+
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify({
+                name,
+                username,
+                password,
+                ticket_type
+            })
+
+        });
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    if(res.ok){
+        window.location.href = "login.html";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

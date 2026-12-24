@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    color:black
+}
+
+.container{
+    width:900px;
+    margin:auto;
+    margin-top:40px;
+}
+
+.card{
+
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+
+}
+
+button{
+
+    padding:10px 20px;
+    margin-right:10px;
+    cursor:pointer;
+
+}
+
+.approve{
+
+    background:green;
+    color:white;
+    border:none;
+
+}
+
+.reject{
+
+    background:red;
+    color:white;
+    border:none;
+
+}
+
+.logout{
+
+    background:black;
+    color:white;
+    border:none;
+    margin-bottom:30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GGFuse Admin Dashboard</h1>
+
+<button class="logout" onclick="logout()">
+
+Logout
+
+</button>
+
+<h2>Pending Registrations</h2>
+
+<div id="users">
+
+Loading...
+
+</div>
+
+</div>
+
+
+<script>
+
+const token = localStorage.getItem("token");
+
+if(!token){
+
+    window.location.href="login.html";
+
+}
+
+
+
+// LOAD PENDING USERS
+
+/* async function loadUsers(){
+
+    const res = await fetch("/api/admin/pending",{
+
+        headers:{
+            Authorization:token
+        }
+
+    });
+
+    const users = await res.json();
+
+    console.log(users);
+
+    const container=document.getElementById("users");
+
+    container.innerHTML="";
+
+    if(users.length===0){
+
+        container.innerHTML="<h3>No pending users.</h3>";
+        return;
+
+    }
+
+    users.forEach(user=>{
+
+        container.innerHTML +=`
+
+        <div class="card">
+
+            <h3>${user.name}</h3>
+
+            <p><b>Username:</b> ${user.username}</p>
+
+            <p><b>Ticket:</b> ${user.ticket_type}</p>
+
+            <p><b>Status:</b> ${user.status}</p>
+
+            <button
+            class="approve"
+            onclick="approve(${user.id})">
+
+            Approve
+
+            </button>
+
+            <button
+            class="reject"
+            onclick="rejectUser(${user.id})">
+
+            Reject
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+} */
+
+async function loadUsers() {
+
+    const res = await fetch("/api/admin/pending", {
+        headers: {
+            Authorization: token
+        }
+    });
+
+    const users = await res.json();
+
+    console.log(users);
+
+    const container = document.getElementById("users");
+
+    container.innerHTML = "";
+
+    if (users.length === 0) {
+        container.innerHTML = "<h3>No pending users.</h3>";
+        return;
+    }
+
+    for (const user of users) {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h3>${user.name}</h3>
+            <p><b>Username:</b> ${user.username}</p>
+            <p><b>Ticket:</b> ${user.ticket_type}</p>
+            <p><b>Status:</b> ${user.status}</p>
+
+            <button class="approve" onclick="approve(${user.id})">
+                Approve
+            </button>
+
+            <button class="reject" onclick="rejectUser(${user.id})">
+                Reject
+            </button>
+        `;
+
+        container.appendChild(card);
+    }
+
+}
+
+// APPROVE
+
+async function approve(id){
+
+    const res = await fetch(
+
+        "/api/admin/approve/"+id,
+
+        {
+
+            method:"POST",
+
+            headers:{
+                Authorization:token
+            }
+
+        }
+
+    );
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    loadUsers();
+
+}
+
+
+
+// REJECT
+
+async function rejectUser(id){
+
+    const res = await fetch(
+
+        "/api/admin/reject/"+id,
+
+        {
+
+            method:"POST",
+
+            headers:{
+                Authorization:token
+            }
+
+        }
+
+    );
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    loadUsers();
+
+}
+
+
+
+// LOGOUT
+
+function logout(){
+
+    localStorage.removeItem("token");
+
+    window.location.href="login.html";
+
+}
+
+
+
+loadUsers();
+
+</script>
+
+</body>
+</html>
